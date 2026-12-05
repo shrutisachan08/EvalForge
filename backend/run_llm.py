@@ -4,7 +4,7 @@ from app.providers.factory import get_provider
 
 def main():
 
-    provider = get_provider("groq")
+    provider = get_provider("ollama")
 
     response = provider.generate_response(
         prompt="What is 2 + 2? Answer in one sentence.",

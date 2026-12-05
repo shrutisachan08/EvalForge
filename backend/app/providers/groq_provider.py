@@ -12,7 +12,7 @@ class GroqProvider(LLMProvider):
             api_key=settings.GROQ_API_KEY,
             timeout=settings.LLM_TIMEOUT
         )
-        self.model=settings.DEFAULT_MODEL
+        self.model=settings.GROQ_MODEL
     def generate_response(self,prompt:str,system_prompt:str|None=None,
                  temperature:float=0.0,max_tokens:int=1024)->str:
         messages=[]
