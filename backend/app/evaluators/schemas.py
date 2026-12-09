@@ -24,3 +24,21 @@ class ReferenceEvaluationResult(BaseModel):
     clarity:CriterionScore
     overall_score:float=Field(...,ge=1,le=5)
     overall_reasoning:str=Field(...,min_length=1)
+    
+class ReferenceFreeEvaluationRequest(BaseModel):
+    """
+    Schema for reference-free evaluation request.
+    """
+    question:str=Field(...,min_length=1)
+    generated_answer:str=Field(...,min_length=1)
+    
+class ReferenceFreeEvaluationResult(BaseModel):
+    """
+    Schema for reference-free evaluation result.
+    """
+    correctness:CriterionScore
+    relevance:CriterionScore
+    completeness:CriterionScore
+    clarity:CriterionScore
+    overall_score:float=Field(...,ge=1,le=5)
+    overall_reasoning:str=Field(...,min_length=1)
