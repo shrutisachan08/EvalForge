@@ -4,11 +4,12 @@ from app.evaluators.reference_free_evaluator import ReferenceFreeEvaluator
 from app.evaluators.schemas import (ReferenceEvaluationRequest,
 ReferenceFreeEvaluationRequest)
 from app.judge.judge_engine import JudgeEngine
-
+from app.evaluators.pairwise_evaluators import PairwiseEvaluator
+from app.evaluators.schemas import PairwiseEvaluationRequest
 def main():
     provider=get_provider("groq")
     judge_engine=JudgeEngine(provider=provider)
-    evaluation_type="reference_free"
+    evaluation_type="pairwise"
     if evaluation_type=="reference_based":
         evaluator=ReferenceEvaluator(judge_engine=judge_engine)
         request=ReferenceEvaluationRequest(
@@ -26,6 +27,15 @@ def main():
                 "such as blue light, more strongly than longer wavelengths."
             )
         )
+    elif evaluation_type=="pairwise":
+        evaluator=PairwiseEvaluator(
+            judge_engine=judge_engine
+        )
+        request = PairwiseEvaluationRequest(
+        question="What is the capital of France?",
+        answer_a="London is the capital of France.",
+        answer_b="Paris is the capital of France."
+    )
     else:
         raise ValueError("Invalid Evaluation Type")
     result=evaluator.evaluate(request)

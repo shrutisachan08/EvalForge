@@ -1,4 +1,5 @@
 from pydantic import BaseModel,ConfigDict, Field
+from typing import Literal
 class ReferenceEvaluationRequest(BaseModel):
     """
     Schema for reference evaluation request.
@@ -42,3 +43,17 @@ class ReferenceFreeEvaluationResult(BaseModel):
     clarity:CriterionScore
     overall_score:float=Field(...,ge=1,le=5)
     overall_reasoning:str=Field(...,min_length=1)
+    
+class PairwiseEvaluationRequest(BaseModel):
+    """Input required for pairwise Evaluation"""
+    question:str=Field(...,min_length=1)
+    answer_a:str=Field(...,min_length=1)
+    answer_b:str=Field(...,min_length=1)
+    
+class PairwiseEvaluationResult(BaseModel):
+    """Structured result returned by the pairwise evaluator"""
+    winner:Literal["A","B","TIE"]
+    reasoning:str=Field(...,min_length=1)
+    overall_score_a:float=Field(...,ge=1,le=5)
+    overall_score_b:float=Field(...,ge=1,le=5)
+    

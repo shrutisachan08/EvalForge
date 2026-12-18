@@ -5,7 +5,9 @@ from app.evaluators.schemas import(
     CriterionScore,
     ReferenceEvaluationResult,
     ReferenceFreeEvaluationRequest,
-    ReferenceFreeEvaluationResult
+    ReferenceFreeEvaluationResult,
+    PairwiseEvaluationRequest,
+    PairwiseEvaluationResult
 )
 
 def test_valid_reference_evaluation_request():
@@ -86,3 +88,48 @@ def test_valid_reference_free_result():
     )
     assert result.overall_score == 5.0
     assert result.correctness.score == 5
+    
+def test_valid_pairwise_request():
+    request=PairwiseEvaluationRequest(
+        question="What is the capital of France?",
+        answer_a="Paris is the capital of France.",
+        answer_b="The capital of France is London."
+    )
+    assert request.answer_a=="Paris is the capital of France."
+    assert request.answer_b=="The capital of France is London."
+    
+def test_pairwise_request_rejects_empty_answer():
+    with pytest.raises(ValidationError):
+        PairwiseEvaluationRequest(
+            question="What is the capital of France?",
+            answer_a="",
+            answer_b="London is the capital of France."
+        )
+        
+def test_valid_pairwise_result():
+    result = PairwiseEvaluationResult(
+        winner="A",
+        reasoning="Answer A is factually correct.",
+        overall_score_a=5.0,
+        overall_score_b=1.0
+    )
+    assert result.winner == "A"
+    assert result.overall_score_a == 5.0
+    
+def test_pairwise_result_accepts_tie():
+    result = PairwiseEvaluationResult(
+        winner="TIE",
+        reasoning="Both answers are equally good.",
+        overall_score_a=4.0,
+        overall_score_b=4.0
+    )
+    assert result.winner == "TIE"
+    
+def test_pairwise_result_rejects_invalid_winner():
+    with pytest.raises(ValidationError):
+        PairwiseEvaluationResult(
+            winner="C",
+            reasoning="Invalid winner.",
+            overall_score_a=4.0,
+            overall_score_b=3.0
+        )
