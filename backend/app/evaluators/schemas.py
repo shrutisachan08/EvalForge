@@ -1,5 +1,5 @@
 from pydantic import BaseModel,ConfigDict, Field
-from typing import Literal
+from typing import Any,Literal
 class ReferenceEvaluationRequest(BaseModel):
     """
     Schema for reference evaluation request.
@@ -57,3 +57,18 @@ class PairwiseEvaluationResult(BaseModel):
     overall_score_a:float=Field(...,ge=1,le=5)
     overall_score_b:float=Field(...,ge=1,le=5)
     
+class JudgeEvaluationRecord(BaseModel):
+    """Stores the result from one individual judge"""
+    judge_name:str=Field(...,min_length=1)
+    status:Literal["success","failed"]
+    result:dict[str, Any]|None=None
+    error:str|None=None
+    
+class MultiJudgeEvaluationResult(BaseModel):
+    "Stores the result from multiple judges."
+    evaluation_type:Literal[
+        "reference_based",
+        "reference_free",
+        "pairwise"
+    ]
+    judge_results: list[JudgeEvaluationRecord]
