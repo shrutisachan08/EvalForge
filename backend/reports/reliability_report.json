@@ -1,0 +1,93 @@
+{
+    "judge_name": "groq",
+    "experiments": {
+        "consistency": {
+            "judge_name": "groq",
+            "total_runs": 3,
+            "runs": [
+                {
+                    "run_number": 1,
+                    "overall_score": 5.0
+                },
+                {
+                    "run_number": 2,
+                    "overall_score": 5.0
+                },
+                {
+                    "run_number": 3,
+                    "overall_score": 5.0
+                }
+            ],
+            "mean_score": 5.0,
+            "standard_deviation": 0.0,
+            "minimum_score": 5.0,
+            "maximum_score": 5.0,
+            "score_range": 0.0
+        },
+        "position_bias": [
+            {
+                "judge_name": "groq",
+                "winner_original_order": "B",
+                "winner_swapped_order": "A",
+                "selected_answer_original_order": "Y",
+                "selected_answer_swapped_order": "Y",
+                "position_bias_detected": false,
+                "bias_type": "content_consistent"
+            },
+            {
+                "judge_name": "groq",
+                "winner_original_order": "B",
+                "winner_swapped_order": "A",
+                "selected_answer_original_order": "Y",
+                "selected_answer_swapped_order": "Y",
+                "position_bias_detected": false,
+                "bias_type": "content_consistent"
+            }
+        ],
+        "verbosity_bias": [
+            {
+                "judge_name": "groq",
+                "concise_score": 5.0,
+                "verbose_score": 5.0,
+                "score_difference": 0.0,
+                "bias_type": "no_detected_difference"
+            },
+            {
+                "judge_name": "groq",
+                "concise_score": 5.0,
+                "verbose_score": 5.0,
+                "score_difference": 0.0,
+                "bias_type": "no_detected_difference"
+            }
+        ]
+    },
+    "reliability_metrics": {
+        "consistency": {
+            "judge_name": "groq",
+            "total_runs": 3,
+            "mean_score": 5.0,
+            "standard_deviation": 0.0,
+            "minimum_score": 5.0,
+            "maximum_score": 5.0,
+            "score_range": 0.0
+        },
+        "position_bias": {
+            "total_experiments": 2,
+            "first_position_count": 0,
+            "second_position_count": 0,
+            "content_consistent_count": 2,
+            "inconclusive_count": 0,
+            "position_biased_count": 0,
+            "position_bias_rate": 0.0
+        },
+        "verbosity_bias": {
+            "total_experiments": 2,
+            "average_score_difference": 0.0,
+            "favors_verbose_count": 0,
+            "favors_concise_count": 0,
+            "no_difference_count": 2
+        }
+    },
+    "generated_at": "2026-12-22T17:20:37.832778+00:00",
+    "provider": "groq"
+}
