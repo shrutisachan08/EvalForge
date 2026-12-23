@@ -2,7 +2,7 @@ from pydantic import BaseModel,Field
 from typing import Literal
 class ConsistencyExperimentRequest(BaseModel):
     """Input required to run a consistency experiment"""
-    question:str=Field(...,min_lenght=1)
+    question:str=Field(...,min_length=1)
     reference_answer:str=Field(...,min_length=1)
     generated_answer:str=Field(...,min_length=1)
     repetitions:int=Field(default=5,ge=2,le=20)
@@ -60,3 +60,32 @@ class VerbosityBiasExperimentResult(BaseModel):
         "favors_concise",
         "no_detected_difference",
     ]
+    
+class HumanCriterionScore(BaseModel):
+    score:int=Field(...,ge=1,le=5)
+    reasoning:str|None=None
+    
+class HumanAnnotationRequest(BaseModel):
+    sample_id:str=Field(...,min_length=1)
+    annotator_id:str=Field(...,min_length=1)
+    correctness:HumanCriterionScore
+    relevance:HumanCriterionScore
+    completeness:HumanCriterionScore
+    clarity:HumanCriterionScore
+    overall_score:float=Field(...,ge=1,le=5)
+    overall_reasoning:str|None=None
+    
+class HumanAnnotationRecord(BaseModel):
+    sample_id:str
+    annotator_id:str
+    correctness:HumanCriterionScore
+    relevance:HumanCriterionScore
+    completeness:HumanCriterionScore
+    clarity:HumanCriterionScore
+    overall_score:float=Field(...,ge=1,le=5)
+    overall_reasoning:str|None=None
+    
+class HumanAnnotationDataset(BaseModel):
+    annotations:list[HumanAnnotationRecord]
+    total_annotations:int=Field(...,ge=0)
+    
